@@ -31,13 +31,42 @@ alexa:
         - light
         - lock
         - scene
+      include_entity_globs:
+        # Room temperature sensors, exposed to Alexa as temperature sensors
+        # ("Alexa, what's the temperature in the office?")
+        - sensor.*_sensor_temperature
+        - sensor.temperature_humidity_sensor_*_temperature
       include_entities:
         - media_player.basement_tv
         - media_player.bedroomtv
         - media_player.tv_roomtv
         - switch.switch4
+        - sensor.atc_310b_temperature
       exclude_entities:
         - light.tv_backlight_kit
+    entity_config:
+      # Name each sensor by its room so Alexa can answer
+      # "what's the temperature in the <room>?"
+      sensor.temperature_humidity_sensor_dca4_temperature:
+        name: "Office Temperature"
+      sensor.gail_office_sensor_temperature:
+        name: "Gail's Office Temperature"
+      sensor.bedroom_sensor_temperature:
+        name: "Bedroom Temperature"
+      sensor.dining_room_sensor_temperature:
+        name: "Dining Room Temperature"
+      sensor.kitchen_sensor_temperature:
+        name: "Kitchen Temperature"
+      sensor.living_room_sensor_temperature:
+        name: "Living Room Temperature"
+      sensor.basement_storage_sensor_temperature:
+        name: "Basement Temperature"
+      sensor.temperature_humidity_sensor_2120_temperature:
+        name: "Garage Temperature"
+      sensor.temperature_humidity_sensor_727f_temperature:
+        name: "Laundry Room Temperature"
+      sensor.atc_310b_temperature:
+        name: "Spare Room Temperature"
 
 # }}}
 # {{{ frontend
