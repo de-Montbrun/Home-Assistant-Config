@@ -18,6 +18,7 @@ backups
 *.google.token
 *.swp
 
+.cache
 .cloud
 .config_entries.json
 .google.token
