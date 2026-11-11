@@ -729,16 +729,14 @@
       entity_id: light.office_lights
 - id: movement_front_door_timed_lights
   alias: Timed lights - Movement Front Door
-  initial_state: false
-  mode: restart
-  trigger:
-  - platform: state
-    entity_id:
+  triggers:
+  - entity_id:
     - binary_sensor.doorbell_motion
-    - binary_sensor.doorbell_doorbell
-    to: 'on'
-  condition:
-    condition: and
+    to:
+    - 'on'
+    trigger: state
+  conditions:
+  - condition: and
     conditions:
     - condition: state
       entity_id: light.outdoor_lights
@@ -746,21 +744,23 @@
     - condition: state
       entity_id: sun.sun
       state: below_horizon
-  action:
-  - service: homeassistant.turn_off
-    entity_id: automation.timed_lights_movement_front_door
-  - service: light.turn_on
-    data:
-      entity_id:
-      - light.outdoor_lights
+  actions:
+  - entity_id: automation.timed_lights_movement_front_door
+    action: homeassistant.turn_off
+  - data:
       brightness: 255
+    action: light.turn_on
+    target:
+      entity_id: light.outdoor_lights
   - delay: 00:10:00
-  - service: light.turn_off
-    entity_id:
+  - entity_id:
     - light.outdoor_lights
+    action: light.turn_off
   - delay: 00:00:04
-  - service: homeassistant.turn_on
-    entity_id: automation.timed_lights_movement_front_door
+  - entity_id: automation.timed_lights_movement_front_door
+    action: homeassistant.turn_on
+  initial_state: false
+  mode: restart
 - id: movement_porch_timed_lights
   alias: Timed lights - Movement Porch
   triggers:
@@ -844,9 +844,12 @@
 - id: doorbell_doorbell
   alias: Doorbell rang - pause tv
   triggers:
-  - entity_id: binary_sensor.doorbell_doorbell
-    to: 'on'
-    trigger: state
+  - trigger: event.received
+    target:
+      entity_id: event.doorbell_doorbell
+    options:
+      event_type:
+      - ring
   actions:
   - data:
       command: pause
@@ -2440,39 +2443,36 @@
   conditions:
   - condition: and
     conditions:
-    - condition: template
-      value_template: '{{ states("media_player.garage_garagetv") != "standby" }}'
-    - condition: template
-      value_template: '{{ states("media_player.garage_garagetv") != "unavailable"
-        }}'
-    - condition: or
+    - condition: not
       conditions:
       - condition: state
-        entity_id: binary_sensor.hue_outdoor_motion_sensor_1_motion
+        entity_id: media_player.garage_garagetv
         state:
+        - standby
+        - unavailable
         - 'off'
-        for:
-          minutes: 15
+    - condition: or
+      conditions:
       - condition: state
         entity_id: media_player.garage_garagetv
         state: idle
         for:
           minutes: 15
-      - condition: state
-        entity_id: media_player.garage_garagetv
-        state: home
-        for:
-          minutes: 15
-      - condition: state
-        entity_id: media_player.garage_garagetv
-        state: 'on'
-        for:
-          minutes: 15
+      - condition: and
+        conditions:
+        - condition: state
+          entity_id: binary_sensor.hue_outdoor_motion_sensor_1_motion
+          state: 'off'
+          for:
+            minutes: 15
+        - condition: state
+          entity_id: media_player.garage_garagetv
+          state: 'on'
+          for:
+            minutes: 15
   actions:
-  - data:
-      command: power
+  - action: media_player.turn_off
     target:
-      entity_id: remote.garage_garagetv
-    action: remote.send_command
+      entity_id: media_player.garage_garagetv
   mode: single
   initial_state: true
