@@ -39,6 +39,7 @@ alexa:
       include_entities:
         - media_player.basement_tv
         - media_player.bedroomtv
+        - media_player.garage_garagetv
         - media_player.tv_roomtv
         - switch.switch4
         - sensor.atc_310b_temperature
@@ -88,6 +89,7 @@ homekit:
       - scene
     include_entities:
       - media_player.bedroomtv
+      - media_player.garage_garagetv
       - media_player.tv_roomtv
     include_entity_globs:
       - binary_sensor.*_occupancy

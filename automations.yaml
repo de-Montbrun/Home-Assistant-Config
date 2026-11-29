@@ -498,25 +498,20 @@
       minutes: 0
       seconds: 3
   conditions:
-  - condition: and
-    conditions:
-    - condition: state
-      entity_id: sun.sun
-      state: below_horizon
-    - condition: state
-      entity_id: light.tv_room_lights
-      state: 'on'
-    - condition: state
-      entity_id: media_player.plex_plex_for_roku_tv_roomtv
-      attribute: media_content_type
-      state: movie
-      enabled: false
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  - condition: state
+    entity_id: light.tv_room_lights
+    state: 'on'
+  - condition: template
+    value_template: "{{ trigger.to_state.state != 'playing'\n   or now().hour >= 19\n
+      \  or now().hour < 6 }}\n"
   actions:
-  - data:
-      entity_id: "{%- if trigger.to_state.state == 'playing' -%}\n  scene.tv_room_dim\n{%-
-        else -%}\n  scene.tv_room_normal\n{% endif %}\n"
-    action: scene.turn_on
-  initial_state: true
+  - action: scene.turn_on
+    target:
+      entity_id: "{% if trigger.to_state.state == 'playing' %}\n  scene.tv_room_dim\n{%
+        else %}\n  scene.tv_room_normal\n{% endif %}\n"
 - id: occupancy_lighting_motion_livingroom
   alias: Timed lights - Movement in TV Room
   description: ''
@@ -1640,30 +1635,41 @@
   alias: Sync TV Backlight Kit to TV state
   description: ''
   triggers:
-  - entity_id:
-    - media_player.tv_roomtv
+  - entity_id: media_player.tv_roomtv
     trigger: state
     to: standby
   - trigger: state
-    entity_id:
-    - media_player.tv_roomtv
+    entity_id: media_player.tv_roomtv
     to: 'on'
   - trigger: state
-    entity_id:
-    - media_player.tv_roomtv
+    entity_id: media_player.tv_roomtv
     to: 'off'
   - trigger: state
-    entity_id:
-    - media_player.tv_roomtv
+    entity_id: media_player.tv_roomtv
     from: playing
   conditions: []
   actions:
   - variables:
-      tvroomtvstate: "{%- if trigger.to_state.state == 'standby' or trigger.to_state.state
-        == 'off' -%}\n      light.turn_off\n{%- else -%}\n      light.turn_on\n{%
-        endif %}\n"
-  - entity_id: light.tv_backlight_kit
-    action: '{{ tvroomtvstate }}'
+      tv_is_on: '{{ trigger.to_state.state not in [''off'', ''standby'', ''unavailable'',
+        ''unknown''] }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ tv_is_on }}'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.tv_backlight_kit
+      - action: switch.turn_on
+        target:
+          entity_id: switch.tv_backlight_kit_dreamview
+    default:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.tv_backlight_kit_dreamview
+    - action: light.turn_off
+      target:
+        entity_id: light.tv_backlight_kit
   mode: single
   initial_state: true
 - id: '1738548638585'
