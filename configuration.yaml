@@ -41,8 +41,9 @@ alexa:
         - media_player.bedroomtv
         - media_player.garage_garagetv
         - media_player.tv_roomtv
-        - switch.switch4
         - sensor.atc_310b_temperature
+        - switch.christmas_tree
+        - switch.switch4
       exclude_entities:
         - light.tv_backlight_kit
     entity_config:
@@ -91,6 +92,7 @@ homekit:
       - media_player.bedroomtv
       - media_player.garage_garagetv
       - media_player.tv_roomtv
+      - switch.christmas_tree
     include_entity_globs:
       - binary_sensor.*_occupancy
       - sensor.*_humidity

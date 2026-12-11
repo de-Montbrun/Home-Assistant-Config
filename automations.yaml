@@ -941,6 +941,11 @@
     data: {}
     target:
       entity_id: light.outdoor_lights
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      entity_id: switch.christmas_tree
+    data: {}
 - id: sunset
   alias: Sunset - Lights on
   triggers:
@@ -958,6 +963,7 @@
     target:
       entity_id:
       - switch.switch3
+      - switch.christmas_tree
     action: switch.turn_on
   initial_state: true
 - id: misc_sabnzb_speed_limit

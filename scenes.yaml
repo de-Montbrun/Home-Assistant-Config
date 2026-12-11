@@ -8,14 +8,13 @@
       entity_id:
       - light.dining_room_lamp0
       - light.dining_room_lamp1
-      icon: mdi:lightbulb-group
       friendly_name: Dining Room Lamps
       supported_features: 0
       state: 'on'
     light.outdoor_lights:
       effect_list:
-      - candle
       - 'off'
+      - candle
       supported_color_modes:
       - brightness
       effect: 'off'
@@ -25,7 +24,6 @@
       - light.outdoor_back_door
       - light.outdoor_driveway
       - light.outdoor_pots
-      icon: mdi:lightbulb-group
       friendly_name: Outdoor Lights
       supported_features: 44
       state: 'on'
@@ -36,7 +34,6 @@
       entity_id:
       - light.loft_tree0
       - light.loft_tree1
-      icon: mdi:lightbulb-group
       friendly_name: Loft Trees
       supported_features: 0
       state: 'on'
@@ -87,14 +84,27 @@
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6535
       effect_list:
+      - 'off'
       - Alarm
       - Bedtime
       - Candlelight
       - Christmas
+      - Club
       - Cool white
       - Cozy
+      - Custom Mode 1
+      - Custom Mode 10
+      - Custom Mode 2
+      - Custom Mode 3
+      - Custom Mode 4
+      - Custom Mode 5
+      - Custom Mode 6
+      - Custom Mode 7
+      - Custom Mode 8
+      - Custom Mode 9
       - Daylight
       - Deep dive
+      - Dim-to-warm
       - Diwali
       - Fall
       - Fireplace
@@ -113,6 +123,7 @@
       - Relax
       - Rhythm
       - Romance
+      - Snowy sky
       - Spring
       - Steampunk
       - Summer
@@ -125,7 +136,6 @@
       - candle
       - fire
       - glisten
-      - 'off'
       - opal
       - prism
       - sparkle
@@ -152,7 +162,6 @@
       - light.lamp0
       - light.lamp1
       - light.lamp2
-      icon: mdi:lightbulb-group
       friendly_name: TV Room Lamps
       supported_features: 44
       state: 'on'
@@ -202,7 +211,6 @@
       - light.foyer1
       - light.foyer2
       - light.foyer3
-      icon: mdi:lightbulb-group
       friendly_name: Foyer Lights
       supported_features: 36
       state: 'on'
@@ -222,24 +230,33 @@
       state: 'on'
     light.entryway_lights:
       effect_list:
-      - candle
       - 'off'
+      - candle
       supported_color_modes:
       - xy
-      effect:
-      color_mode:
-      brightness:
+      effect: 'off'
+      color_mode: xy
+      brightness: 254
       hs_color:
+      - 33.514
+      - 43.529
       rgb_color:
+      - 255
+      - 206
+      - 144
       xy_color:
+      - 0.438987
+      - 0.387503
       entity_id:
       - light.entryway0
       - light.entryway1
       - light.entryway2
-      icon: mdi:lightbulb-group
       friendly_name: Entryway Lights
       supported_features: 44
-      state: 'off'
+      state: 'on'
+    switch.christmas_tree:
+      friendly_name: Christmas Tree
+      state: 'on'
   metadata:
     light.gail_office_lamp:
       entity_only: true
@@ -257,6 +274,8 @@
       entity_only: true
     light.entryway_lights:
       entity_only: true
+    switch.christmas_tree:
+      entity_only: true
   icon: mdi:weather-sunset
 - id: '1709693520712'
   name: Goodnight
@@ -270,65 +289,262 @@
       state: 'off'
     light.basement_lights:
       min_color_temp_kelvin: 2000
-      max_color_temp_kelvin: 7142
-      min_mireds: 140
-      max_mireds: 500
+      max_color_temp_kelvin: 6535
       effect_list:
+      - 'off'
+      - Accompany
+      - Accumulation
+      - Afternoon
+      - Afternoon Tea
       - Alarm
+      - Aurora
+      - Baroque
       - Bedtime
+      - Birthday
+      - Blossom
+      - Bouncing Ball
+      - Bouquet
+      - Breathe
+      - Bubble
       - Candlelight
+      - Candy
+      - Candy Cane
+      - Candy Cane B
+      - Carnations
+      - Carnival
+      - Cheerful
+      - Cherry blossoms
+      - Children's Day
       - Christmas
+      - Christmas Baubles
+      - Christmas Bell
+      - Christmas Eve
+      - Christmas Gift
+      - Christmas Stocking
+      - Christmas Stripe
+      - Christmas Stripe B
+      - Christmas Stripe C
+      - Christmas Stripe D
+      - Christmas Tree
+      - Christmas Wreath
+      - Classic Christmas
+      - Cloudy
+      - Cloudy Day
+      - Club
+      - Colorful
       - Cool white
       - Cozy
+      - Custom Mode 1
+      - Custom Mode 10
+      - Custom Mode 2
+      - Custom Mode 3
+      - Custom Mode 4
+      - Custom Mode 5
+      - Custom Mode 6
+      - Custom Mode 7
+      - Custom Mode 8
+      - Custom Mode 9
+      - Cyberpunk
+      - Dance Party
       - Daylight
       - Deep dive
+      - Deep sea
+      - Desert
+      - Desert B
+      - Dim-to-warm
+      - Dine Together
+      - Disco
       - Diwali
+      - Downpour
+      - Dreamland
+      - Dreamlike
+      - Earth
+      - Easter
+      - Easter Egg
+      - Electro Dance
+      - Energetic
+      - Enthusiastic
       - Fall
+      - Falling Petals
+      - Family Day
+      - Father's Day
+      - Feather
+      - Fight
+      - Fire
+      - Firefly
       - Fireplace
+      - Fireworks
+      - Fish tank
+      - Flash
+      - Floating Mist
+      - Flow
+      - Flower Field
       - Focus
       - Forest
+      - Game
+      - Gary
+      - Ghost
+      - Gingerbread Man
+      - Glacier
+      - Gobi Desert
       - Golden white
+      - Goldfish
+      - Gradient
+      - Graffiti
+      - Grim Graveyard
       - Halloween
+      - Halloween B
+      - Halloween Witches
+      - Happy
+      - Healing
+      - Heartbeat
+      - Impressionism
+      - Interlaced
+      - Journey of Flowers
+      - Joyful
+      - Judy
       - Jungle
+      - Jupiter
+      - Karst Cave
+      - Karst Cave-A
+      - Karst Cave-B
+      - Kitchen Aromas
+      - Lake
+      - Lakeside
+      - Lavender
+      - Leisure
+      - Leisurely
+      - Light
+      - Lightning
+      - Lightning Bats
+      - Longing
+      - Mars
+      - Meditation
+      - Memphis Style
+      - Meteor
+      - Meteor shower
+      - Milky Way
+      - Minimalism
       - Mojito
+      - Moonlight
+      - Morning
+      - Mother's Day
+      - Mother's Hug
+      - Mountain Forest
+      - Movie
+      - Mysterious
+      - Naps
+      - New Years
+      - Nick
+      - Night
+      - Night Light
       - Night light
       - Ocean
+      - Optimistic
       - Party
       - Pastel colors
+      - Pixie
       - Plantgrowth
+      - Poison
+      - Pop Art
+      - Profound
       - Pulse
+      - Pumpkin Spice
+      - Quiet
+      - Rainbow
+      - Rainbow-A
+      - Rainbow-B
+      - Raining
+      - Reading
+      - Refreshing
       - Relax
+      - Release
       - Rhythm
+      - Ripple
+      - River
+      - Rococo Style
       - Romance
+      - Romantic
+      - Rubik's Cube
+      - Rush
+      - Rustling leaves
+      - Saint Patrick's Day
+      - Sand Grains
+      - Santa Claus
+      - Santa Hat
+      - Siren
+      - Sky
+      - Sleep
+      - Smudge
+      - Snow House
+      - Snow flake
+      - Snowing
+      - Snowy sky
+      - Soothing
       - Spring
+      - Spring Wind
+      - Stacking
+      - Star
+      - Starry Sky
       - Steampunk
+      - Study
       - Summer
+      - Sunflower
+      - Sunny-A
+      - Sunny-B
+      - Sunrise
       - Sunset
+      - Sunset Glow
+      - Sweet
+      - Swing
       - TV time
+      - Technology
+      - Tenderness
+      - Tension
+      - Thanksgiving
+      - The Piano
+      - Thick Fog
+      - Thunderstorm
+      - Train
+      - Tree shadow
       - True colors
+      - Tunnel
+      - Twilight
+      - Unspoken Love
+      - Uranus
+      - Valentine's Day
+      - Venus
+      - Violets
+      - Volcano
       - Wake-up
+      - Warm
+      - Warm Sun
       - Warm white
+      - Wave
       - White
+      - White Light
+      - Windy Day
+      - Winter
+      - Work
+      - Yoga
+      - ZDP Duo
+      - ZDP Trio
       - candle
       - fire
       - glisten
-      - 'off'
       - opal
       - prism
       - sparkle
       supported_color_modes:
       - color_temp
       - hs
+      - rgb
       - rgbw
       - xy
-      icon: mdi:lightbulb-group
-      friendly_name: Basement Lights
-      supported_features: 44
       effect:
       color_mode:
       brightness:
       color_temp_kelvin:
-      color_temp:
       hs_color:
       rgb_color:
       xy_color:
@@ -340,32 +556,28 @@
       - light.basement_storage
       - light.office_lights
       - light.tv_room_lights
+      friendly_name: Basement Lights
+      supported_features: 44
       state: 'off'
     light.main_floor_lights:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6535
-      min_mireds: 153
-      max_mireds: 500
       effect_list:
+      - 'off'
       - Cycle down
       - Cycle up
       - Random
       - Solid
       - Wake up
       - candle
-      - 'off'
       supported_color_modes:
       - color_temp
       - hs
       - xy
-      icon: mdi:lightbulb-group
-      friendly_name: Main Floor Lights
-      supported_features: 44
       effect:
       color_mode:
       brightness:
       color_temp_kelvin:
-      color_temp:
       hs_color:
       rgb_color:
       xy_color:
@@ -379,16 +591,15 @@
       - light.loft_trees
       - light.main_floor_stairs
       - light.powder_room_light
+      friendly_name: Main Floor Lights
+      supported_features: 44
       state: 'off'
     light.outdoor_lights:
       effect_list:
-      - candle
       - 'off'
+      - candle
       supported_color_modes:
       - brightness
-      icon: mdi:lightbulb-group
-      friendly_name: Outdoor Lights
-      supported_features: 44
       effect:
       color_mode:
       brightness:
@@ -396,31 +607,33 @@
       - light.outdoor_back_door
       - light.outdoor_driveway
       - light.outdoor_pots
+      friendly_name: Outdoor Lights
+      supported_features: 44
       state: 'off'
     light.second_floor_lights:
       min_color_temp_kelvin: 2000
       max_color_temp_kelvin: 6535
-      min_mireds: 153
-      max_mireds: 500
       effect_list:
+      - 'off'
+      - Cycle down
+      - Cycle up
+      - Random
+      - Solid
+      - Wake up
       - candle
       - fire
       - glisten
-      - 'off'
       - opal
       - prism
       - sparkle
       supported_color_modes:
       - color_temp
+      - hs
       - xy
-      icon: mdi:lightbulb-group
-      friendly_name: Second Floor Lights
-      supported_features: 44
       effect:
       color_mode:
       brightness:
       color_temp_kelvin:
-      color_temp:
       hs_color:
       rgb_color:
       xy_color:
@@ -431,7 +644,10 @@
       - light.gail_office_lights
       - light.hallway_lamp
       - light.laundry_room_lights
+      - light.main_bath_lights
       - light.upstairs_hallway
+      friendly_name: Second Floor Lights
+      supported_features: 44
       state: 'off'
     switch.powder_room_fan:
       icon: mdi:fan
@@ -445,6 +661,9 @@
       friendly_name: Front Door Lock
       supported_features: 0
       state: locked
+    switch.christmas_tree:
+      friendly_name: Christmas Tree
+      state: 'off'
   icon: mdi:bed
   metadata:
     light.main_floor_lights:
@@ -456,6 +675,8 @@
     lock.garage_door_lock_lock_mechanism:
       entity_only: true
     lock.front_door_lock_lock_mechanism:
+      entity_only: true
+    switch.christmas_tree:
       entity_only: true
 - id: '1741651027535'
   name: tv_room_dim
