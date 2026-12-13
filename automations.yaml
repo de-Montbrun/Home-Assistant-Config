@@ -1032,11 +1032,9 @@
           entity_id: media_player.plex_plex_for_roku_tv_roomtv
           state: unavailable
   actions:
-  - data:
-      command: power
-    action: remote.send_command
+  - action: media_player.turn_off
     target:
-      entity_id: remote.tv_roomtv
+      entity_id: media_player.tv_roomtv
   initial_state: true
 - id: notify_home_presence
   alias: Home presence notification
