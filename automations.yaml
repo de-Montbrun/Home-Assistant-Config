@@ -963,7 +963,6 @@
     target:
       entity_id:
       - switch.switch3
-      - switch.christmas_tree
     action: switch.turn_on
   initial_state: true
 - id: misc_sabnzb_speed_limit
@@ -1433,11 +1432,11 @@
   mode: single
 - id: misc_bed_room_turn_off_tv
   alias: Turn off bed room tv when idle
-  trigger:
-  - platform: time_pattern
-    minutes: /20
+  triggers:
+  - minutes: /20
     seconds: 0
-  condition:
+    trigger: time_pattern
+  conditions:
   - condition: and
     conditions:
     - condition: template
@@ -1466,12 +1465,10 @@
         state: 'on'
         for:
           minutes: 15
-  action:
-  - service: remote.send_command
-    data:
-      command: power
+  actions:
+  - action: media_player.turn_off
     target:
-      entity_id: remote.bedroomtv
+      entity_id: media_player.bedroomtv
   mode: single
   initial_state: true
 - id: '1709693054657'

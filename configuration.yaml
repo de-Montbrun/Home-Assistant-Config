@@ -367,6 +367,7 @@ light:
       - light.outdoor_back_door
       - light.outdoor_driveway
       - light.outdoor_pots
+      - light.outdoor_spotlights
 
   - platform: group
     name: Second Floor Lights

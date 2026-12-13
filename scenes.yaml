@@ -12,18 +12,111 @@
       supported_features: 0
       state: 'on'
     light.outdoor_lights:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 9000
       effect_list:
       - 'off'
+      - Afternoon
+      - Aurora
+      - Beer Festival
+      - Birthday
+      - Cherry blossoms
+      - Children's Day
+      - Christmas Gift
+      - Christmas Tree
+      - Christmas-A
+      - Christmas-B
+      - Dance Party
+      - Deep sea
+      - Desert
+      - Dreamland
+      - Easter
+      - Energetic
+      - Fall
+      - Father's Day
+      - Fire
+      - Firefly
+      - Fireworks
+      - Flash
+      - Flower Field
+      - Forest
+      - Gary
+      - Glacier
+      - Halloween Night
+      - Halloween-A
+      - Halloween-B
+      - Halloween-C
+      - Healing
+      - Heartbeat
+      - Joyful
+      - Judy
+      - Karst Cave
+      - Leisure
+      - MDL
+      - Meditation
+      - Meteor
+      - Moonlight
+      - Morning
+      - Mother's Day
+      - Mysterious
+      - Nick
+      - Night
+      - Party-A
+      - Party-B
+      - Pumpkin
+      - Quiet
+      - Rainbow
+      - Reading
+      - Romantic
+      - Rustling leaves
+      - Saint Patrick's Day
+      - Seasonal
+      - Siren
+      - Sled
+      - Sleep
+      - Soothing
+      - Spring
+      - Star
+      - Summer
+      - Sunrise
+      - Sunset
+      - Sunset Glow
+      - Swing
+      - Tension
+      - Thanksgiving
+      - Thunderstorm
+      - Twilight
+      - Valentine's Day
+      - Wave
+      - White Light
+      - Winter
+      - Work
+      - Yoga
+      - ZDP Duo
+      - ZDP Trio
       - candle
       supported_color_modes:
-      - brightness
+      - color_temp
+      - rgb
       effect: 'off'
-      color_mode: brightness
+      color_mode: rgb
       brightness: 255
+      color_temp_kelvin:
+      hs_color:
+      - 0
+      - 100
+      rgb_color:
+      - 255
+      - 0
+      - 0
+      xy_color:
+      - 0.701
+      - 0.299
       entity_id:
       - light.outdoor_back_door
       - light.outdoor_driveway
       - light.outdoor_pots
+      - light.outdoor_spotlights
       friendly_name: Outdoor Lights
       supported_features: 44
       state: 'on'
@@ -257,6 +350,115 @@
     switch.christmas_tree:
       friendly_name: Christmas Tree
       state: 'on'
+    light.outdoor_spotlights:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 9000
+      effect_list:
+      - Moonlight
+      - Aurora
+      - Glacier
+      - Star
+      - Night
+      - Wave
+      - Deep sea
+      - Cherry blossoms
+      - Firefly
+      - Seasonal
+      - Desert
+      - Rustling leaves
+      - Forest
+      - Flower Field
+      - Spring
+      - Summer
+      - Fall
+      - Winter
+      - Meteor
+      - Karst Cave
+      - Sunrise
+      - Sunset
+      - Sunset Glow
+      - Twilight
+      - Thunderstorm
+      - Rainbow
+      - Halloween-A
+      - Halloween-B
+      - Halloween-C
+      - Pumpkin
+      - Christmas-A
+      - Christmas-B
+      - Christmas Tree
+      - Sled
+      - Christmas Gift
+      - Thanksgiving
+      - Valentine's Day
+      - Father's Day
+      - Mother's Day
+      - Easter
+      - Children's Day
+      - Beer Festival
+      - Saint Patrick's Day
+      - Birthday
+      - Party-A
+      - Party-B
+      - Dance Party
+      - Fireworks
+      - White Light
+      - Reading
+      - Work
+      - Fire
+      - Siren
+      - Swing
+      - Morning
+      - Afternoon
+      - Leisure
+      - Sleep
+      - Yoga
+      - Meditation
+      - Dreamland
+      - Soothing
+      - Joyful
+      - Energetic
+      - Quiet
+      - Healing
+      - Mysterious
+      - Tension
+      - Romantic
+      - Heartbeat
+      - MDL
+      - Halloween Night
+      - Flash
+      - Gary
+      - Judy
+      - Nick
+      - ZDP Duo
+      - ZDP Trio
+      supported_color_modes:
+      - color_temp
+      - rgb
+      effect: Christmas-B
+      color_mode: rgb
+      brightness: 255
+      color_temp_kelvin:
+      hs_color:
+      - 0
+      - 100
+      rgb_color:
+      - 255
+      - 0
+      - 0
+      xy_color:
+      - 0.701
+      - 0.299
+      friendly_name: Outdoor Spotlights
+      supported_features: 4
+      state: 'on'
+    light.basement_stairs_2:
+      supported_color_modes:
+      - onoff
+      color_mode: onoff
+      friendly_name: Basement Stairs
+      supported_features: 0
+      state: 'on'
   metadata:
     light.gail_office_lamp:
       entity_only: true
@@ -275,6 +477,10 @@
     light.entryway_lights:
       entity_only: true
     switch.christmas_tree:
+      entity_only: true
+    light.outdoor_spotlights:
+      entity_only: true
+    light.basement_stairs_2:
       entity_only: true
   icon: mdi:weather-sunset
 - id: '1709693520712'
