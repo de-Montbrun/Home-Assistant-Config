@@ -666,15 +666,9 @@
   conditions:
   - condition: and
     conditions:
-    - condition: or
-      conditions:
-      - condition: state
-        entity_id: binary_sensor.audio_input_in_use
-        state: 'off'
-      - condition: state
-        entity_id: binary_sensor.audio_input_in_use
-        state:
-        - Inactive
+    - condition: state
+      entity_id: binary_sensor.audio_input_in_use
+      state: 'off'
     - condition: or
       conditions:
       - condition: not
@@ -699,16 +693,9 @@
           - condition: state
             entity_id: binary_sensor.workday_sensor
             state: 'off'
-    - condition: or
-      conditions:
-      - condition: state
-        entity_id: sensor.greenapple_active_audio_input
-        state:
-        - 'off'
-      - condition: state
-        entity_id: sensor.greenapple_active_audio_input
-        state:
-        - Inactive
+    - condition: state
+      entity_id: sensor.greenapple_active_audio_input
+      state: 'off'
     - condition: state
       entity_id: binary_sensor.greenapple_active
       state:
