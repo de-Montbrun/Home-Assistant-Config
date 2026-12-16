@@ -1750,18 +1750,6 @@
     data: {}
     target:
       entity_id: light.garage_lights
-  - condition: state
-    entity_id: binary_sensor.hue_outdoor_motion_sensor_1_motion
-    state: 'off'
-    for:
-      hours: 0
-      minutes: 15
-      seconds: 0
-  - action: light.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: light.garage_lights
   mode: restart
 - id: '1739655330002'
   alias: Sync Bathroom TubandShower
@@ -1861,16 +1849,29 @@
   alias: Occupancy - No Motion in Garage
   description: ''
   triggers:
-  - type: no_motion
-    device_id: f2b14e66dd6c2b0de54ce8265849dd90
-    entity_id: 07a527c9cfc1b9741826933bd820a6b9
-    domain: binary_sensor
-    trigger: device
+  - trigger: state
+    entity_id:
+    - binary_sensor.hue_outdoor_motion_sensor_1_motion
+    to: 'off'
     for:
       hours: 0
       minutes: 15
       seconds: 0
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.rack_motion
+    to: 'off'
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.hue_outdoor_motion_sensor_1_motion
+    state: 'off'
+  - condition: state
+    entity_id: binary_sensor.rack_motion
+    state: 'off'
   actions:
   - action: light.turn_off
     metadata: {}
