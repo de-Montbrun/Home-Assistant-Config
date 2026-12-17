@@ -645,28 +645,32 @@ template:
     name: Atlanta Temperature
     state: '{{ state_attr(''weather.forecast_atlanta'', ''temperature'') }}'
 
-- sensor:
+- trigger:
+  - platform: time_pattern
+    hours: /1
+  - platform: homeassistant
+    event: start
+  action:
+  - service: weather.get_forecasts
+    data:
+      type: daily
+    target:
+      entity_id: weather.forecast_atlanta
+    response_variable: fc
+  sensor:
   - unit_of_measurement: °C
     device_class: temperature
     default_entity_id: sensor.atlanta_high_temperature
     name: Atlanta High Temperature
-    state: '{{ state_attr(''weather.forecast_atlanta'', ''forecast'')[0].temperature
-      if state_attr(''weather.forecast_atlanta'', ''forecast'') else none }}'
-
-- sensor:
+    state: "{{ fc['weather.forecast_atlanta'].forecast[0].temperature if fc.get('weather.forecast_atlanta', {}).get('forecast') else none }}"
   - unit_of_measurement: °C
     device_class: temperature
     default_entity_id: sensor.atlanta_low_temperature
     name: Atlanta Low Temperature
-    state: '{{ state_attr(''weather.forecast_atlanta'', ''forecast'')[0].templow if
-      state_attr(''weather.forecast_atlanta'', ''forecast'') else none }}'
-
-- sensor:
+    state: "{{ fc['weather.forecast_atlanta'].forecast[0].templow if fc.get('weather.forecast_atlanta', {}).get('forecast') else none }}"
   - default_entity_id: sensor.atlanta_summary
     name: Atlanta Summary
-    state: '{{ state_attr(''weather.forecast_atlanta'', ''forecast'')[0].detailed_description
-      if state_attr(''weather.forecast_atlanta'', ''forecast'') else ''No forecast
-      available'' }}'
+    state: "{{ fc['weather.forecast_atlanta'].forecast[0].get('detailed_description', 'No forecast available') if fc.get('weather.forecast_atlanta', {}).get('forecast') else 'No forecast available' }}"
 
 - sensor:
   - default_entity_id: sensor.las_vegas_current_condition
@@ -680,28 +684,32 @@ template:
     name: Las Vegas Temperature
     state: '{{ state_attr(''weather.forecast_las_vegas'', ''temperature'') }}'
 
-- sensor:
+- trigger:
+  - platform: time_pattern
+    hours: /1
+  - platform: homeassistant
+    event: start
+  action:
+  - service: weather.get_forecasts
+    data:
+      type: daily
+    target:
+      entity_id: weather.forecast_las_vegas
+    response_variable: fc
+  sensor:
   - unit_of_measurement: °C
     device_class: temperature
     default_entity_id: sensor.las_vegas_high_temperature
     name: Las Vegas High Temperature
-    state: '{{ state_attr(''weather.forecast_las_vegas'', ''forecast'')[0].temperature
-      if state_attr(''weather.forecast_las_vegas'', ''forecast'') else none }}'
-
-- sensor:
+    state: "{{ fc['weather.forecast_las_vegas'].forecast[0].temperature if fc.get('weather.forecast_las_vegas', {}).get('forecast') else none }}"
   - unit_of_measurement: °C
     device_class: temperature
     default_entity_id: sensor.las_vegas_low_temperature
     name: Las Vegas Low Temperature
-    state: '{{ state_attr(''weather.forecast_las_vegas'', ''forecast'')[0].templow
-      if state_attr(''weather.forecast_las_vegas'', ''forecast'') else none }}'
-
-- sensor:
+    state: "{{ fc['weather.forecast_las_vegas'].forecast[0].templow if fc.get('weather.forecast_las_vegas', {}).get('forecast') else none }}"
   - default_entity_id: sensor.las_vegas_summary
     name: Las Vegas Summary
-    state: '{{ state_attr(''weather.forecast_las_vegas'', ''forecast'')[0].detailed_description
-      if state_attr(''weather.forecast_las_vegas'', ''forecast'') else ''No forecast
-      available'' }}'
+    state: "{{ fc['weather.forecast_las_vegas'].forecast[0].get('detailed_description', 'No forecast available') if fc.get('weather.forecast_las_vegas', {}).get('forecast') else 'No forecast available' }}"
 
 - sensor:
   - default_entity_id: sensor.boston_current_condition
@@ -715,28 +723,32 @@ template:
     name: Boston Temperature
     state: '{{ state_attr(''weather.forecast_boston'', ''temperature'') }}'
 
-- sensor:
+- trigger:
+  - platform: time_pattern
+    hours: /1
+  - platform: homeassistant
+    event: start
+  action:
+  - service: weather.get_forecasts
+    data:
+      type: daily
+    target:
+      entity_id: weather.forecast_boston
+    response_variable: fc
+  sensor:
   - unit_of_measurement: °C
     device_class: temperature
     default_entity_id: sensor.boston_high_temperature
     name: Boston High Temperature
-    state: '{{ state_attr(''weather.forecast_boston'', ''forecast'')[0].temperature
-      if state_attr(''weather.forecast_boston'', ''forecast'') else none }}'
-
-- sensor:
+    state: "{{ fc['weather.forecast_boston'].forecast[0].temperature if fc.get('weather.forecast_boston', {}).get('forecast') else none }}"
   - unit_of_measurement: °C
     device_class: temperature
     default_entity_id: sensor.boston_low_temperature
     name: Boston Low Temperature
-    state: '{{ state_attr(''weather.forecast_boston'', ''forecast'')[0].templow if
-      state_attr(''weather.forecast_boston'', ''forecast'') else none }}'
-
-- sensor:
+    state: "{{ fc['weather.forecast_boston'].forecast[0].templow if fc.get('weather.forecast_boston', {}).get('forecast') else none }}"
   - default_entity_id: sensor.boston_summary
     name: Boston Summary
-    state: '{{ state_attr(''weather.forecast_boston'', ''forecast'')[0].detailed_description
-      if state_attr(''weather.forecast_boston'', ''forecast'') else ''No forecast
-      available'' }}'
+    state: "{{ fc['weather.forecast_boston'].forecast[0].get('detailed_description', 'No forecast available') if fc.get('weather.forecast_boston', {}).get('forecast') else 'No forecast available' }}"
 
 - sensor:
   - unit_of_measurement: clients
