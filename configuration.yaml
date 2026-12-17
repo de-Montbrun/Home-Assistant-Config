@@ -102,7 +102,6 @@ homekit:
       - sensor.fredericton_*
     exclude_entities:
       - camera.doorbell_high
-      - sensor.garage_temperature
 
 # }}}
 ## {{{ Rest Commands
