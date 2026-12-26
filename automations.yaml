@@ -885,9 +885,42 @@
   initial_state: true
 - id: lighting_2am_lights_off
   alias: 2am - Lights out
+  description: At 2am, or later once indoor and garage motion has been clear for 15 minutes.
+  mode: single
   triggers:
   - at: 02:00:00
     trigger: time
+  - trigger: state
+    entity_id:
+    - binary_sensor.basement_sensor_motion
+    - binary_sensor.hue_outdoor_motion_sensor_1_motion
+    - binary_sensor.rack_motion
+    - binary_sensor.dressing_room_occupancy
+    - binary_sensor.kitchen_sensor_motion
+    - binary_sensor.living_room_sensor_motion
+    - binary_sensor.tv_room_occupancy_motion
+    - binary_sensor.tv_room_occupancy_occupancy
+    to: 'off'
+    for: 00:15:00
+  conditions:
+  - condition: time
+    after: 02:00:00
+    before: 06:00:00
+  - condition: template
+    value_template: >-
+      {% set sensors = ['binary_sensor.basement_sensor_motion',
+                        'binary_sensor.hue_outdoor_motion_sensor_1_motion',
+                        'binary_sensor.rack_motion',
+                        'binary_sensor.dressing_room_occupancy',
+                        'binary_sensor.kitchen_sensor_motion',
+                        'binary_sensor.living_room_sensor_motion',
+                        'binary_sensor.tv_room_occupancy_motion',
+                        'binary_sensor.tv_room_occupancy_occupancy'] %}
+      {{ sensors | select('is_state', 'on') | list | count == 0
+         and states.binary_sensor
+             | selectattr('entity_id', 'in', sensors)
+             | selectattr('last_changed', 'gt', now() - timedelta(minutes=15))
+             | list | count == 0 }}
   actions:
   - entity_id: automation.timed_lights_movement_front_door
     action: homeassistant.turn_off
