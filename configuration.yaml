@@ -510,7 +510,6 @@ person:
   - name: Grant
     id: grant1994
     device_trackers:
-      - device_tracker.grantphone
       - device_tracker.unifi_default_3a_2f_ca_82_75_85
   - name: Jennifer
     id: jen2000
