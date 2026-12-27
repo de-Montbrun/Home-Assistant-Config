@@ -483,6 +483,12 @@ input_text:
   zigbee2mqtt_remove:
     name: Zigbee2mqtt Remove
 
+# Manual guest mode; binary_sensor.guests_present also turns on when family visits
+input_boolean:
+  guest_mode:
+    name: Guest Mode
+    icon: mdi:account-group
+
 # }}}
 # {{{ Notify
 
@@ -775,6 +781,15 @@ template:
       \ states('sensor.gail_office_sensor_humidity'),\n  states('sensor.temperature_humidity_sensor_dca4_humidity')\n]
       | select('is_number') | map('float') | list %} {{ (sensors | sum / sensors |
       length) | round(0) if sensors else 'unknown' }}"
+- binary_sensor:
+  - unique_id: guests_present
+    default_entity_id: binary_sensor.guests_present
+    name: Guests Present
+    icon: mdi:account-group
+    state: >-
+      {{ is_state('input_boolean.guest_mode', 'on')
+         or ['person.jennifer', 'person.grant', 'person.cameron']
+            | select('is_state', 'home') | list | count > 0 }}
 
 # }}}
 # {{{ Switches
