@@ -508,15 +508,12 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.tv_room_occupancy_occupancy
+    - binary_sensor.tvroom_tv_occupancy
     to: 'off'
     for:
       minutes: 10
     trigger: state
-  conditions:
-  - condition: state
-    entity_id: media_player.tv_roomtv
-    state: standby
+  conditions: []
   actions:
   - action: light.turn_off
     metadata: {}
@@ -837,7 +834,7 @@
     - binary_sensor.kitchen_sensor_motion
     - binary_sensor.living_room_sensor_motion
     - binary_sensor.tv_room_occupancy_motion
-    - binary_sensor.tv_room_occupancy_occupancy
+    - binary_sensor.tvroom_tv_occupancy
     to: 'off'
     for: 00:15:00
   conditions:
@@ -856,7 +853,7 @@
                         'binary_sensor.kitchen_sensor_motion',
                         'binary_sensor.living_room_sensor_motion',
                         'binary_sensor.tv_room_occupancy_motion',
-                        'binary_sensor.tv_room_occupancy_occupancy'] %}
+                        'binary_sensor.tvroom_tv_occupancy'] %}
       {{ sensors | select('is_state', 'on') | list | count == 0
          and states.binary_sensor
              | selectattr('entity_id', 'in', sensors)
@@ -955,7 +952,7 @@
     - condition: template
       value_template: '{{ states("media_player.tv_roomtv") != "unavailable" }}'
     - condition: state
-      entity_id: binary_sensor.tv_room_occupancy_occupancy
+      entity_id: binary_sensor.tvroom_tv_occupancy
       state: 'off'
       for:
         minutes: 39
@@ -1837,7 +1834,7 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.tv_room_occupancy_occupancy
+    - binary_sensor.tvroom_tv_occupancy
     trigger: state
     to: 'on'
   conditions:
@@ -2440,3 +2437,37 @@
       entity_id: media_player.garage_garagetv
   mode: single
   initial_state: true
+- id: laundry_room_lights_on
+  alias: Laundry room - lights on
+  description: ''
+  triggers:
+  - entity_id: binary_sensor.laundry_room_laundry_room_occupancy_occupancy
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.laundry_room_laundry_room_occupancy_illuminance
+    below: 600
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.laundry_room_lights
+    data:
+      brightness_pct: 100
+  mode: single
+- id: laundry_room_lights_off
+  alias: Laundry room - no occupancy lights off
+  description: ''
+  triggers:
+  - entity_id: binary_sensor.laundry_room_laundry_room_occupancy_occupancy
+    to: 'off'
+    for:
+      minutes: 5
+    trigger: state
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.laundry_room_lights
+    data: {}
+  mode: single
