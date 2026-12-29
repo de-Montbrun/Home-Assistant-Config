@@ -503,43 +503,6 @@
     target:
       entity_id: "{% if trigger.to_state.state == 'playing' %}\n  scene.tv_room_dim\n{%
         else %}\n  scene.tv_room_normal\n{% endif %}\n"
-- id: occupancy_lighting_motion_livingroom
-  alias: Timed lights - Movement in TV Room
-  description: ''
-  triggers:
-  - entity_id:
-    - binary_sensor.tv_room_occupancy_motion
-    - binary_sensor.tv_room_occupancy_occupancy
-    to: 'on'
-    trigger: state
-  conditions:
-  - condition: and
-    conditions:
-    - condition: state
-      entity_id: light.tv_room_lights
-      state: 'off'
-    - condition: numeric_state
-      entity_id: sensor.tv_room_occupancy_illuminance
-      below: 600
-  actions:
-  - data:
-      brightness_pct: 29
-    action: light.turn_on
-    target:
-      entity_id: light.tv_room_lamps
-  - delay: 00:10
-  - condition: time
-    after: 00:01:00
-    before: 09:00:00
-  - condition: state
-    entity_id: media_player.tv_roomtv
-    state: standby
-  - action: light.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: light.tv_room_lights
-  mode: restart
 - id: occupancy_lighting_tv_room_off
   alias: TV room - No occupancy lights off
   description: ''
@@ -551,43 +514,18 @@
       minutes: 10
     trigger: state
   conditions:
-  - condition: or
-    conditions:
-    - condition: and
-      conditions:
-      - condition: sun
-        before: sunset
-        before_offset: '30'
-      - condition: state
-        entity_id: binary_sensor.tv_room_occupancy_occupancy
-        for:
-          hours: 0
-          minutes: 10
-          seconds: 0
-        state: 'off'
-      - condition: state
-        entity_id: media_player.tv_roomtv
-        state: standby
-    - condition: and
-      conditions:
-      - condition: time
-        after: '23:50:00'
-        before: 06:00:00
-      - condition: state
-        entity_id: binary_sensor.tv_room_occupancy_occupancy
-        state: 'off'
-        for:
-          hours: 0
-          minutes: 10
-          seconds: 0
-      - condition: state
-        entity_id: media_player.tv_roomtv
-        state: standby
+  - condition: state
+    entity_id: media_player.tv_roomtv
+    state: standby
   actions:
   - action: light.turn_off
+    metadata: {}
     data: {}
     target:
-      entity_id: light.tv_room_lights
+      entity_id:
+      - light.tv_room_lights
+      - light.tv_room_lamps
+  mode: single
 - id: turn_on_lights_office
   alias: Occupancy in Office - turn on lights
   triggers:
