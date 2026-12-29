@@ -1846,6 +1846,9 @@
     - condition: state
       entity_id: media_player.tv_roomtv
       state: 'on'
+  - condition: numeric_state
+    entity_id: sensor.basement_sensor_illuminance
+    below: 600
   actions:
   - action: scene.turn_on
     target:
