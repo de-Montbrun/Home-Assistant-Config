@@ -544,7 +544,7 @@
     - condition: and
       conditions:
       - condition: state
-        entity_id: binary_sensor.tv_room_occupancy_motion
+        entity_id: binary_sensor.tvroom_tv_occupancy
         state: 'on'
       - condition: state
         entity_id: light.office_lights
@@ -833,7 +833,7 @@
     - binary_sensor.dressing_room_occupancy
     - binary_sensor.kitchen_sensor_motion
     - binary_sensor.living_room_sensor_motion
-    - binary_sensor.tv_room_occupancy_motion
+    - binary_sensor.laundry_room_laundry_room_occupancy_motion
     - binary_sensor.tvroom_tv_occupancy
     to: 'off'
     for: 00:15:00
@@ -852,7 +852,7 @@
                         'binary_sensor.dressing_room_occupancy',
                         'binary_sensor.kitchen_sensor_motion',
                         'binary_sensor.living_room_sensor_motion',
-                        'binary_sensor.tv_room_occupancy_motion',
+                        'binary_sensor.laundry_room_laundry_room_occupancy_motion',
                         'binary_sensor.tvroom_tv_occupancy'] %}
       {{ sensors | select('is_state', 'on') | list | count == 0
          and states.binary_sensor
