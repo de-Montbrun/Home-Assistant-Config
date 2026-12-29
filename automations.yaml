@@ -2444,10 +2444,7 @@
   - entity_id: binary_sensor.laundry_room_laundry_room_occupancy_occupancy
     to: 'on'
     trigger: state
-  conditions:
-  - condition: numeric_state
-    entity_id: sensor.laundry_room_laundry_room_occupancy_illuminance
-    below: 600
+  conditions: []
   actions:
   - action: light.turn_on
     target:
