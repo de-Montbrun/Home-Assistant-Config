@@ -1841,16 +1841,11 @@
   - condition: state
     entity_id: binary_sensor.guests_present
     state: 'off'
-  - condition: and
+  - condition: not
     conditions:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: media_player.tv_roomtv
-        state: 'on'
-    - condition: numeric_state
-      entity_id: sensor.tv_room_occupancy_illuminance
-      below: 600
+    - condition: state
+      entity_id: media_player.tv_roomtv
+      state: 'on'
   actions:
   - action: scene.turn_on
     target:
