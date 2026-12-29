@@ -1798,7 +1798,6 @@
     action: light.turn_off
     data: {}
   mode: restart
-  max_exceeded: silent
 - id: '1741648529877'
   alias: Occupancy - No Motion in Garage
   description: ''
