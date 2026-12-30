@@ -1846,6 +1846,9 @@
     - condition: state
       entity_id: media_player.tv_roomtv
       state: 'on'
+  - condition: state
+    entity_id: light.tv_room_lights
+    state: 'off'
   actions:
   - action: scene.turn_on
     target:
