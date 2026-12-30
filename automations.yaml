@@ -508,7 +508,7 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.tvroom_tv_occupancy
+    - binary_sensor.tv_room_tv_room_occupancy_occupancy
     to: 'off'
     for:
       minutes: 10
@@ -544,7 +544,7 @@
     - condition: and
       conditions:
       - condition: state
-        entity_id: binary_sensor.tvroom_tv_occupancy
+        entity_id: binary_sensor.tv_room_tv_room_occupancy_occupancy
         state: 'on'
       - condition: state
         entity_id: light.office_lights
@@ -834,7 +834,7 @@
     - binary_sensor.kitchen_sensor_motion
     - binary_sensor.living_room_sensor_motion
     - binary_sensor.laundry_room_laundry_room_occupancy_motion
-    - binary_sensor.tvroom_tv_occupancy
+    - binary_sensor.tv_room_tv_room_occupancy_occupancy
     to: 'off'
     for: 00:15:00
   conditions:
@@ -853,7 +853,7 @@
                         'binary_sensor.kitchen_sensor_motion',
                         'binary_sensor.living_room_sensor_motion',
                         'binary_sensor.laundry_room_laundry_room_occupancy_motion',
-                        'binary_sensor.tvroom_tv_occupancy'] %}
+                        'binary_sensor.tv_room_tv_room_occupancy_occupancy'] %}
       {{ sensors | select('is_state', 'on') | list | count == 0
          and states.binary_sensor
              | selectattr('entity_id', 'in', sensors)
@@ -952,7 +952,7 @@
     - condition: template
       value_template: '{{ states("media_player.tv_roomtv") != "unavailable" }}'
     - condition: state
-      entity_id: binary_sensor.tvroom_tv_occupancy
+      entity_id: binary_sensor.tv_room_tv_room_occupancy_occupancy
       state: 'off'
       for:
         minutes: 39
@@ -1834,7 +1834,7 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.tvroom_tv_occupancy
+    - binary_sensor.tv_room_tv_room_occupancy_occupancy
     trigger: state
     to: 'on'
   conditions:
