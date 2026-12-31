@@ -938,16 +938,16 @@
       - color_temp
       - rgbw
       effect:
-      color_mode:
-      brightness:
-      color_temp_kelvin:
+      color_mode: color_temp
+      brightness: 79
+      color_temp_kelvin: 4000
       hs_color:
       rgb_color:
       xy_color:
       rgbw_color:
       friendly_name: Lamp1
       supported_features: 4
-      state: 'off'
+      state: 'on'
     light.lamp2:
       min_color_temp_kelvin: 2200
       max_color_temp_kelvin: 6500
